@@ -1,0 +1,102 @@
+in order of FOLLOWING
+
+create a new folder using GITHUB DESKTOP then create all files 
+
+npm init
+type: module
+npm i -D nodemon          (-D ==> dev dependencies only used in developing not to be used in product)
+npm i -D prettier
+.gitignore                (also use generator)
+.env
+
+cd ..
+mkdir name1,   name2,   name3
+ni    name1,   name2                
+
+
+src -- models
+    -- db               (code of db connection)
+    -- util             (utilities like sms sender, email sender, file uploader)
+    -- middlewares      (to check if request is to be allowed or not before server)
+    -- routes
+    -- controllers
+
+app.js      constants.js       index.js   in src
+
+
+/package.json   in scripts add  "dev": "nodemon src/index.js"
+
+.prettierrc
+.prettierignore
+
+
+
+----------------- Packages requires --------------------------
+Express
+Mongoose
+dotenv
+
+just do npm i mongoose/express/dotenv 
+
+or npm i express dotenv mongoose      // YES WITHOUT COMMAs
+
+
+-------------------- NOTEEEEE ---------------------------- (connection of database)
+-> database is in another continent
+-> so problem aa skti while communicating with 
+-> best practise is to use "try/catch" and "async/await" bcus errors + delay both can occur
+-> we can connect db either code it in "db" file and import in index.js and call the method aap
+   or directly write that code in index.js
+
+
+-> ASYNC/AWAIt/ promises ==> we use "async" in front of a function so that we can use "await" inside it 
+                            if we dont declare a function async then we have to "promises" to use await
+
+eg.)
+
+async function hello(){
+    let data = await fetch("/api/..");
+    console.log(data);
+}
+
+await tells js to wait or hold this function until its await is fulfilled but dont stop the whole program
+
+-> console.log("Hello: ", a, " ho: ", b, s);  this works as '+' 
+   
+   in console.log(a + "ho" + s)  --> converts all into one string (not good approach)
+
+
+
+
+-> make db on "mongo atlas" 
+-> fill .env with necessary variables
+-> fill constants with necessary
+
+--> in js u have to export if u want something to be accessible in other file (func/variable)
+
+NOTE---> from the url of database remember if there's a /
+
+--> u connect db from "mongoose" just go internet and find that one liner code
+rest steps of connection code in that file only
+
+
+--> now import this and call the function to connect but first import mongoose in index.js
+
+--> now to use .env files u have to npm i dotenv (VERY IMPORTANT) and then use the syntax required on
+    their website in the start file as above as possible so that after that all files can access the .env
+
+--> u can run ur program using "npm run dev"
+
+--> LISTEN U idiot
+u r using Module js so the require().config() syntax wont work so u have to use
+
+import dotenv from 'dotenv';
+
+
+dotenv.config({
+    path: './.env';       -> wherever the env is stored (without this connection WILLLLL FAILLLLLLLL)
+})
+
+
+console.log(process.env)  --> to chcek if  the import of dotenv is succesfull or not
+                          --> this will output too many variable names 
